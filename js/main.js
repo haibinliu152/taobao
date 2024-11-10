@@ -284,8 +284,9 @@ $(document).ready(function () {
                     el: ".pagehelper",
                     click: true
                 },
-                autoplay: 3000,
-                loop: true,
+                easing:"ease",
+                autoplay: 3500,
+                loop: !0,
                 button: {
                     next: "#tb-slide-next",
                     prev: "#tb-slide-prev"
@@ -362,8 +363,8 @@ $(document).ready(function () {
             root.append(vm);
             // init swiper
             new SimSwiper("#user-buy-info", {
-                loop: true,
-                autoplay: 3000,
+                loop: false,
+                autoplay: 4000,
                 lazy: {
                     prop: "ikun"
                 }
