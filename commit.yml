@@ -3,18 +3,18 @@ branches: {
   }
 fileChange:
   /index.html:
-    newFile: !uuid '98e2b0328f05dc851c8a09ed6c3b7320f5c732e7'
-    oldFile: !uuid '227845cc1e5956325303d83c620c76d4b715866d'
+    newFile: !uuid 'd0001bf228d9dd998c07ed825e33ef847141c051'
+    oldFile: !uuid '98e2b0328f05dc851c8a09ed6c3b7320f5c732e7'
   /js:
-    newFile: !uuid 'a417d4a8d0c05a9b7253e776b483aa4d005c0bff'
-    oldFile: !uuid '9d253540113441011141de2c1bb5b89999a55723'
+    newFile: !uuid '945c5181f15a426931c87e3997de6ec7ffac275c'
+    oldFile: !uuid 'a417d4a8d0c05a9b7253e776b483aa4d005c0bff'
   /js/main.js:
-    newFile: !uuid '3385e6bc2a3ee8aca892413e3395ebbd2fc9d88e'
-    oldFile: !uuid '5b449f8c945599f50f4a9d269f2fe54327a09e73'
+    newFile: !uuid 'c24025ff938eeacfa39f69fd6dcfe972dd0619a1'
+    oldFile: !uuid '3385e6bc2a3ee8aca892413e3395ebbd2fc9d88e'
   /js/swiper.js:
-    newFile: null
-    oldFile: !uuid 'daec433d27a64e26ee0bb2ad6013af99861fc5b6'
-gitCommitId: !uuid '5a122a204acaa90a1c322ee2b7c22ad9fbb6c4eb'
+    newFile: !uuid 'bc03ef8291ffc45d887cfcfe4f5bd98fa7464a96'
+    oldFile: null
+gitCommitId: !uuid '145a18863c1c4523bc55c67d112a92565e02f9e3'
 renames: {
   }
-revisionId: 15
+revisionId: 16
