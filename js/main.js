@@ -284,9 +284,9 @@ $(document).ready(function () {
                     el: ".pagehelper",
                     click: true
                 },
-                easing:"ease",
+                easing: "ease",
                 autoplay: 3500,
-                loop: !0,
+                loop: true,
                 button: {
                     next: "#tb-slide-next",
                     prev: "#tb-slide-prev"
