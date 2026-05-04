@@ -2,19 +2,25 @@
 branches: {
   }
 fileChange:
-  /index.html:
-    newFile: !uuid 'd0001bf228d9dd998c07ed825e33ef847141c051'
-    oldFile: !uuid '98e2b0328f05dc851c8a09ed6c3b7320f5c732e7'
+  /css:
+    newFile: !uuid '3e91136efc90a65efee825bb6842c3cf781bdbbd'
+    oldFile: !uuid 'ddfab33f58225dcd5e1ebf2d736e54a301bcbb68'
+  /css/main.min.css:
+    newFile: !uuid 'e82ed04b781d7044eb053c619a4d7fcf600c7937'
+    oldFile: !uuid 'a9ca4f63dac14a1d7eb2ef93bf2315ca9281c8c9'
   /js:
-    newFile: !uuid '945c5181f15a426931c87e3997de6ec7ffac275c'
-    oldFile: !uuid 'a417d4a8d0c05a9b7253e776b483aa4d005c0bff'
+    newFile: !uuid 'bca3e295215c0fa9bd5dbc1aa5f7a4b3743e2d0f'
+    oldFile: !uuid '945c5181f15a426931c87e3997de6ec7ffac275c'
+  /js/jquery3.7.1.min.js:
+    newFile: !uuid '1158c6121afdfe9d59c302d1e1f8e57018d6ef6f'
+    oldFile: !uuid 'c1f3c2a2d6f191ba6ffe9edae7cf4c59f4893c24'
   /js/main.js:
-    newFile: !uuid 'c24025ff938eeacfa39f69fd6dcfe972dd0619a1'
-    oldFile: !uuid '3385e6bc2a3ee8aca892413e3395ebbd2fc9d88e'
+    newFile: !uuid 'c153ba295af39fd4cd6978194c0b18b6846caf9a'
+    oldFile: !uuid 'c24025ff938eeacfa39f69fd6dcfe972dd0619a1'
   /js/swiper.js:
-    newFile: !uuid 'bc03ef8291ffc45d887cfcfe4f5bd98fa7464a96'
-    oldFile: null
-gitCommitId: !uuid '145a18863c1c4523bc55c67d112a92565e02f9e3'
+    newFile: !uuid 'b378b00f8256d671b1c456ff77908053d91313a9'
+    oldFile: !uuid 'bc03ef8291ffc45d887cfcfe4f5bd98fa7464a96'
+gitCommitId: !uuid '0eba95230a44530e4146ade539c6142755e82ad3'
 renames: {
   }
-revisionId: 16
+revisionId: 17
