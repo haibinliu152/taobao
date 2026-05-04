@@ -1,11 +1,11 @@
 $(document).ready(function () {
-    // start
-    "use strict";
+    // // start
+    // "use strict";
     // 屏幕设置
 
     (function () {
         function isMobile() {
-            return (/Android|iPhone|iPad|X11|MacOSX|/i.test(navigator.userAgent.replaceAll(" ", "")));
+            return (/Android|iPhone|iPad|X11|MacOSX|/i.test(navigator.userAgent.replace(" ", "")));
         }
         if (isMobile()) {
             return;
@@ -23,21 +23,21 @@ $(document).ready(function () {
 
     // 选择菜单组件
     $.fn.menu = function (option, data) {
-        let _this = $(this).eq(0);
-        let open = false;
-        let btn_trigger = $("<button class='tb-head-button'> " + option.text + " </button>");
-        let list = $("<ul class='tb-head-ul'></ul>").eq(0);
+        var _this = $(this).eq(0);
+        var open = false;
+        var btn_trigger = $("<button class='tb-head-button'> " + option.text + " </button>");
+        var list = $("<ul class='tb-head-ul'></ul>").eq(0);
         list.css({
             display: "none",
             width: option.innerWidth || "fit-content",
             maxHeight: option.height,
             overflowY: "auto"
         });
-        _this.append(btn_trigger);// bind event
-        let vm = document.createDocumentFragment();
+        _this.append(btn_trigger);
+        var vm = document.createDocumentFragment();
         if (data && data.length > 0) {
-            $.each(data, (every, item) => {
-                let lis = $("<li data-id=" + every + "> " + item + " </li>");
+            $.each(data, function (every, item) {
+                var lis = $("<li data-id=" + every + "> " + item + " </li>");
                 lis.on("click", function () {
                     btn_trigger.text(item);
                 });
@@ -48,7 +48,7 @@ $(document).ready(function () {
                 list.css({
                     display: open ? "block" : "none"
                 });
-                let _class = "active";
+                var _class = "active";
                 if (open) {
                     btn_trigger.addClass(_class);
                 } else {
@@ -59,7 +59,7 @@ $(document).ready(function () {
                 open = false;
                 trigger();
             });
-            btn_trigger.on(option.trigger, (e) => {
+            btn_trigger.on(option.trigger, function (e) {
                 e.stopPropagation();
                 open = !open;
                 trigger();
@@ -71,15 +71,15 @@ $(document).ready(function () {
     // 页面滚动组件 监听元素显示在屏幕开始执行
 
     $.fn.scrollView = function (config) {
-        let node = $(this);
+        var node = $(this);
         if (!config || !config.target) {
             return;
         }
-        let target = $(config.target);
-        let index = 0;
-        let __fn = undefined;
-        let win_height = window.innerHeight;
-        $(window).on("resize", () => {
+        var target = $(config.target);
+        var index = 0;
+        var __fn = undefined;
+        var win_height = window.innerHeight;
+        $(window).on("resize", function () {
             win_height = window.innerHeight;
         });
         function isFun(f) {
@@ -108,10 +108,10 @@ $(document).ready(function () {
         call();
         if (node[0] === window) {
             __fn = function () {
-                let top = target.offset().top;
+                var top = target.offset().top;
                 if (isVisible(top)) {
-                    let scroll_height = document.documentElement.scrollTop;
-                    let doc_height = $(document).height();
+                    var scroll_height = document.documentElement.scrollTop;
+                    var doc_height = $(document).height();
                     isBottom(scroll_height + win_height, doc_height);
                 }
             }
@@ -126,11 +126,11 @@ $(document).ready(function () {
         }
     }
 
-    let __a = "全球 中国大陆 中国香港 中国台湾 中国澳门 韩国 马来西亚 澳大利亚 新加坡 新西兰 加拿大 日本 越南 泰国 菲律宾 柬埔寨".split(" ");
-    const head = {
+    var __a = "全球 中国大陆 中国香港 中国台湾 中国澳门 韩国 马来西亚 澳大利亚 新加坡 新西兰 加拿大 日本 越南 泰国 菲律宾 柬埔寨".split(" ");
+    var head = {
         world: __a,
     }
-    const data = {
+    var data = {
         brand: [{
             text: "天猫",
             color: "#FF0036"
@@ -237,34 +237,35 @@ $(document).ready(function () {
         text: "请登录"
     }, null);
 
-    class taobao {
-        _vm() {
+    function taobao() {
+
+        function _vm() {
             return document.createDocumentFragment();
         }
-        constructor() {
+        var h = function (rootElement, _data, call) {
+            if (data && call && typeof call === 'function') {
+                $.each(data, function (a, b) {
+                    call(a, b);
+                });
+            }
+        }
+        function varructor() {
             /**
              * @author cc
              * @param {*} rootElement 根元素
              * @param {*} data 数据
              * @param {*} call 回调
              */
-            this.h = function (rootElement, _data, call) {
-                if (data && call && typeof call === 'function') {
-                    $.each(data, (a, b) => {
-                        call(a, b);
-                    });
-                }
-            }
-            this.render_brand();
-            this.render_types();
-            this.render_search();
-            this.render_cart();
-            this.render_buy();
-            this.render_role();
-            this.load_list();
-            let btn = $(".tb-toolkit-button:last-child")
+            render_brand();
+            render_types();
+            render_search();
+            render_cart();
+            render_buy();
+            render_role();
+            load_list();
+            var btn = $(".tb-toolkit-button:last-child")
             $(window).on("scroll", function (e) {
-                let t = document.documentElement.scrollTop;
+                var t = document.documentElement.scrollTop;
                 btn.css({
                     display: (t >= 406) ? "block" : "none"
                 })
@@ -275,7 +276,7 @@ $(document).ready(function () {
                 })
             })
         }
-        render_brand() {
+        function render_brand() {
             new SimSwiper("#tb-slider", {
                 lazy: {
                     prop: "orc"
@@ -292,28 +293,32 @@ $(document).ready(function () {
                     prev: "#tb-slide-prev"
                 }
             });
-            let root = $(".tb-pinpai");
-            const vm = document.createDocumentFragment();
-            let max = data.brand.length;
-            $.each(data.brand, (i, b) => {
-                let a = $(`<a class="link-pinpai clear" href="javascript:void(0)" style="color:${b.color || 'black'}"> ${b.text} </a>`);
+            var root = $(".tb-pinpai");
+            var vm = document.createDocumentFragment();
+            var max = data.brand.length;
+            $.each(data.brand, function (i, b) {
+                var a = $('<a class="link-pinpai clear" href="javascript:void(0)" style="color:' + (b.color || "black") + '> ${b.text} </a>');
                 if (i > 0 && i < max) {
-                    let c = $(`<a class="pip clear">  </a>`);
+                    var c = $('<a class="pip clear">  </a>');
                     vm.appendChild(c[0]);
                 }
-                vm.appendChild(a[0]);
+                if (a[0]) {
+                    vm.appendChild(a[0]);
+                } else {
+                    return;
+                }
             });
             root.append(vm);
         }
-        render_types() {
-            let root = $(".tb-head-left-list");
-            const vm = this._vm();
-            $.each(data.classification, (i, b) => {
-                let li = $(`<li class="link-classification" > <i class="i-font tb-font service-arrow">${b.icon}</i> </li>`);
-                $.each(b.contents, (_c, d) => {
-                    let a = $(`<a class="link-classification-a">${d}</a>`);
+        function render_types() {
+            var root = $(".tb-head-left-list");
+            var vm = _vm();
+            $.each(data.classification, function (i, b) {
+                var li = $('<li class="link-classification" > <i class="i-font tb-font service-arrow">' + b.icon + '</i> </li>');
+                $.each(b.contents, function (_c, d) {
+                    var a = $('<a class="link-classification-a">' + d + '</a>');
                     if (_c > 0 && _c <= d.length) {
-                        let c = $(`<a class="pip"> / </a>`);
+                        var c = $('<a class="pip"> / </a>');
                         li.append(c);
                     }
                     li.append(a);
@@ -322,42 +327,35 @@ $(document).ready(function () {
             });
             root.append(vm);
         }
-        render_search() {
-            let root = $(".search-hot");
-            const vm = this._vm();
-            $.each(data.search.push, (a, b) => {
-                let link = $(`<a title="${b}" class="search-link">${b}</a>`)[0];
+        function render_search() {
+            var root = $(".search-hot");
+            var vm = _vm();
+            $.each(data.search.push, function (a, b) {
+                var link = $('<a title="' + b + '" class="search-link">' + b + '</a>')[0];
                 vm.appendChild(link);
             });
             root.append(vm);
         }
-        render_cart() {
-            let root = $(".user-cart");
-            const vm = this._vm();
-            $.each(data.user.cart, (a, b) => {
-                let el = $(`
-                    <div class="cart-item">
-                        <span class="cart-num"> ${b.text} </span>
-                        <span> ${b.name} </span>
-                    </div>
-                `);
+        function render_cart() {
+            var root = $(".user-cart");
+            var vm = _vm();
+            $.each(data.user.cart, function (a, b) {
+                var el = $('<div class="cart-item"><span class="cart-num">' + b.text + ' </span><span>' + b.name + ' </span></div>');
                 vm.appendChild(el[0]);
             });
             root.append(vm);
         }
-        render_buy() {
-            let root = $("#user-buy-info> .swiper-wrapper");
-            const vm = this._vm();
-            $.each(data.user.buy_list, (a, b) => {
-                let card = $(`<div class="swiper-items">
-                                <a href="#1" class="buy-info" target="_blank" rel="noopener noreferrer">
-                                    <img class="img_buy" ikun="${b.img}" alt=""/>
-                                    <div class="buy-more">
-                                    <span class="buy-status"> ${b.status} </span>
-                                    <span class="buy-status-logistics"> ${b.logistics} </span>
-                                    </div>
-                                </a>
-                            </div>`);
+        function render_buy() {
+            var root = $("#user-buy-info> .swiper-wrapper");
+            var vm = _vm();
+            $.each(data.user.buy_list, function (a, b) {
+                var card = $('<div class="swiper-items">' +
+                    '<a href="#1" class="buy-info" target="_blank" rel="noopener noreferrer"><img class="img_buy" ikun="' + b.img + '" alt=""/><div class="buy-more">' +
+                    '<span class="buy-status"> ' + b.status + '} </span>' +
+                    '<span class="buy-status-logistics">' + b.logistics + ' </span>' +
+                    '</div>' +
+                    '</a>'
+                    + '</div>');
                 vm.appendChild(card[0]);
             });
             root.append(vm);
@@ -370,14 +368,14 @@ $(document).ready(function () {
                 }
             })
         }
-        render_role() {
-            let root = $("#tb-role-list > .swiper-wrapper");
-            const vm = this._vm();
-            $.each(data.user.roles, (i, b) => {
-                vm.appendChild($(`<div class="swiper-items tb-role">
-                    <span class="tb-role-type">${b.type}</span>
-                    ${b.text}
-                </div>`)[0])
+        function render_role() {
+            var root = $("#tb-role-list > .swiper-wrapper");
+            var vm = _vm();
+            $.each(data.user.roles, function (i, b) {
+                vm.appendChild($('<div class="swiper-items tb-role">' +
+                    '<span class="tb-role-type">' + b.type + '</span>' +
+                    b.text +
+                    '</div>')[0])
             });
             root.append(vm);
             new SimSwiper("#tb-role-list", {
@@ -385,33 +383,28 @@ $(document).ready(function () {
                 autoplay: 3000
             })
         }
-        load_list() {
+        function load_list() {
             // 加载更多列表
-            function h(img, id = 0, img_label = undefined, name, price = 0, index) {
-                return $(`
-                    <div class="more-item animated_fade_up" data-id="${id}" style="--delay:${index}00ms">
-                        <a class="common-link" href="javascript:void(0)">
-                            <div class="more-item-image clear">
-                                <img src="${img}" alt="none">
-                            </div>
-                            <div class="more-item-detail clear">
-                                <span class="more-item-name"> 
-                                    ${img_label ? `<img src="${img_label}"/>` : ''}
-                                    ${name}
-                                </span>
-                                <span class="more-item-price"> 
-                                    ${price}
-                                </span>
-                            </div>
-                        </a>
-                    </div>
-                `);
+            function h(img, id, img_label, name, price, index) {
+                var _id = 0 || id;
+                var _price = 0 || price;
+                return $('<div class="more-item animated_fade_up" data-id="' + _id + '" style="--delay:' + index + '00ms">' +
+                    '<a class="common-link" href="javascript:void(0)">' +
+                    '<div class="more-item-image clear">' +
+                    '<img src="' + img + '" alt="none">' +
+                    '</div>' +
+                    '<div class="more-item-detail clear">' +
+                    '<span class="more-item-name">' + (img_label ? "<img src=" + img_label + "/>" : img_label) + ' ' + name + '</span>' +
+                    '<span class="more-item-price">' + _price + '</span>' +
+                    '</div>' +
+                    '</a>' +
+                    '/div>');
             }
             $(window).scrollView({
                 target: "#more-item-list",
                 count: 10,
-                accept(e = 0, v) {
-                    for (let i = 0; i < 6; i++) {
+                accept: function (e, v) {
+                    for (var i = 0; i < 6; i++) {
                         v.append(h(
                             'https://img.alicdn.com/bao/uploaded/i1/646406995/O1CN01jMo0G021XlOOZVXpG_!!646406995.jpg',
                             1,
@@ -421,14 +414,15 @@ $(document).ready(function () {
                             i))
                     }
                 },
-                init() {
+                init: function () {
                     $(".bottom-tips").addClass("loading");
                 },
-                end() {
+                end: function () {
                     $(".bottom-tips").removeClass("loading").text("到底了~~");
                 }
             });
         }
+        varructor();
     }
     new taobao();
 });
