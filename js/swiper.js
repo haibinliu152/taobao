@@ -1,661 +1,1153 @@
 (function (t, e) {
-    t ? void 0 === t.__proto__ ? (t.SimSwiper = e, SimSwiper) : "undefined" != typeof module ? module.exports = e : t.__proto__.SimSwiper = e : JSwiper = e
-})(this, function (u, c) {
-    var n, o, r, a, e, i, d, h, p, f, l, s, m, v, g, x, y, _, b = u;
-    if (document.querySelector(u)) return n = function (t) {
-        var e;
-        c && !c.loop || (e = null, "string" == typeof t ? e = document.querySelector(t) : t.nodeType && (e = t), C(e, "top"))
-    }, c = c || {
-        loop: !0,
-        duration: 300,
-        autoplay: !0,
-        easing: "ease"
-    }, o = function (t, e) {
-        var n = !1;
-        return t.length && t.forEach(function (t) {
-            t === e && (n = !0)
-        }), n
-    }, r = ["visibilitychange", "scroll", "touchstart", "pointerup", "pointermove", "pointerleave", "pointerdown", "transitionend", "click", "touchmove", "touchend", "mouseup", "mousedown", "mouseleave", "mousemove", "mouseout", "resize", "keydown"], a = function (t, e, n, i) {
-        t && "object" == typeof t && e && "string" == typeof e && o(r, e) && t.addEventListener(e, n, {
-            passive: i || !1,
-            capture: i
-        })
-    }, e = function (t, e, n) {
-        t && "object" == typeof t && e && "string" == typeof e && o(r, e) && t.removeEventListener(e, n, /Trident/i.test(navigator.userAgent) || i())
-    }, i = function () {
-        return /Android|iPhone|iPad|X11|Mac OS X/i.test(navigator.userAgent)
-    }, d = document.querySelector(u), f = p = null, l = (h = c) && c.duration ? c.duration : 300, s = c && c.easing ? c.easing : "ease", m = !!c && c.effect && "cube" === c.effect, v = (function (t, e) {
-        var n, i, o = {
-            child: null,
-            self: null,
-            wrap: null
-        };
-        if (t && "string" == typeof t ? (n = /^./g.test(t), i = /^#/g.test(t), o.self = i ? document.getElementById(t.replace(/#/, "")) : n ? document.getElementsByClassName(t.replace(/./, ""))[0] : document.getElementsByTagName(t)) : o.self = t, o.self)
-            for (var r = o.self.children, a = 0; a < r.length; a++) {
-                var l = r[a];
-                if (l.className === e.replace(".", "")) {
-                    var s = l.children;
-                    void 0 === Array.from ? o.child = (function (t) {
-                        if (!t) return [];
-                        for (var e = [], n = 0, i = t.length; n < i; n++) e.push(t[n]);
-                        return e
-                    })(s) : o.child = Array.from(s), o.wrap = l;
-                    break
+    "use strict";
+    if (t) {
+        void 0 === t.__proto__ ? (t.SimSwiper = e, SimSwiper) : "undefined" != typeof module ? module.exports = e :
+            t.__proto__.SimSwiper = e
+    } else {
+        JSwiper = e;
+    }
+})(this, function (el, conf) {
+    var ID_VERSION = "ID.VERSION." + new Date().getMilliseconds() + "" + parseInt(Math.random() * 10000);
+    var object_contains = function (obj, key) {
+        if (!obj || !key) {
+            return false;
+        } else {
+            if (is_object(obj)) {
+                return obj[key] !== undefined;
+            } else {
+                return false;
+            }
+        }
+    }
+    var is_document = function (el) {
+        return el && (el instanceof Element || el instanceof Document || el instanceof DocumentFragment);
+    }
+    var set_props = function (el, props, call) {
+        if (!el) {
+            return;
+        } else if (call && typeof call === "function") {
+            for (var key in props) {
+                if (Object.prototype.hasOwnProperty.call(props, key)) {
+                    var element = props[key];
+                    call(el, key, element);
                 }
             }
-        return o
-    })(u, ".swiper-wrapper"), g = v.child, y = {
-        index: 0,
-        width: 0,
-        height: 0,
-        num: 1,
-        duration: void 0,
-        time: x = null,
-        curIndex: 0,
-        touchX: 0,
-        position: 0,
-        prevIndex: 0,
-        offIndex: -1,
-        loadEnd: !1,
-        prev: null,
-        next: null,
-        accelerate: !0,
-        timer: null,
-        turnOff: !0,
-        autoplay: function () {
-            var t = "number" == typeof h.autoplay ? h.autoplay : 3500;
-            x.time = setInterval(function () {
-                x._next()
-            }, t > x.duration ? t : 1400)
-        },
-        init: function () {
-            var e = this;
-
-            function t() {
-                var t = p.children;
-                e.is_horizontal ? (e.width = C(d, "width"), I(p, {
-                    width: m ? "100%" : e.width * (c && c.loop ? g.length + 1 : g.length) + "px"
-                })) : (e.height = C(d, "height"), I(p, {
-                    height: e.height * (c && c.loop ? g.length + 1 : g.length) + "px"
-                })), w(t, d, c.gap, !1), e.set_default_position(!1)
+        }
+    }
+    var tagType = function (name) {
+        var type = undefined;
+        var CLASS = /^[.]/g.test(name);
+        var ID = /^[#]/g.test(name);
+        if (!name && str_is_empty(name)) {
+            return type;
+        }
+        if (CLASS) {
+            type = "class";
+        } else if (ID) {
+            type = "id";
+        } else {
+            type = "tag";
+        }
+        return type;
+    }
+    String.prototype.toNumber = function () {
+        if (!this) {
+            return null;
+        }
+        var arr = this.trim().split("");
+        var i = 0;
+        var len = arr.length;
+        var numStr = "";
+        var first_tag = true;
+        while (i < len) {
+            var content = arr[i];
+            var isNumber = isNaN(content);
+            if (content === "." && first_tag) {
+                numStr = numStr + content;
+                first_tag = false;
+            } else if (!isNumber) {
+                numStr = numStr + content;
             }
-            e.prev = this._prev, e.next = this._next, e.lastNode = p.lastChild, (x = e).duration = l, x.num = g.length, t();
-            try {
-                a(window, "resize", function () {
-                    I(p, {
-                        transition: "all 0s"
-                    }), t()
-                }), c && c.button && (c.button.prev && a(document.querySelector(b + ">" + c.button.prev), "click", function () {
-                    e._prev()
-                }), c && c.button.next && a(document.querySelector(b + ">" + c.button.next), "click", function () {
-                    e._next()
-                }, !1), k(c.button.prevKey) || a(document, "keydown", function (t) {
-                    c.button.prevKey === t.key ? (t.preventDefault(), x._prev()) : k(c.button.nextKey) || t.key !== c.button.nextKey || (t.preventDefault(), x._next())
-                }))
-            } catch (t) {
-                throw new Error(t)
+            i++;
+        }
+        if (numStr) {
+            return Number(numStr)
+        }
+    }
+    var is_json = function (o) {
+        try {
+            JSON.stringify(o);
+            return true;
+        } catch (err) {
+            return false;
+        }
+    }
+    var is_object = function (obj, check_blank) {
+        if (undefined === check_blank) {
+            check_blank = false
+        }
+        try {
+            return obj && is_json(obj) && typeof obj === "object" && Reflect.ownKeys(obj).length >= (
+                check_blank ? 1 : 0);
+        } catch (err) {
+            if (err.number === -2146823279) {
+                var t = false;
+                for (var o in obj) {
+                    t = true;
+                    break;
+                }
+                return t;
+            } else {
+                return false;
             }
-            if (h.autoplay && x.boot(), c.disabvarouch || this.touch_init(), h.pagination && f && void 0 !== h.pagination.el && (f.childNodes[x.curIndex].classList.add("pagination-items-active"), h.pagination.click) && !1 !== h.pagination.click)
-                for (var n = f.childNodes, i = 0; i < n.length; i++) n[i].index = i, n[i].onclick = function () {
-                    x.index = x.curIndex = this.index, x.goto()
-                };
-            return void 0 !== c.init && "function" == typeof c.init && c.init({
-                el: p.childNodes[x.curIndex],
-                index: x.curIndex
-            }), this.add(p.firstElementChild), c && c.loop && this.add(p.lastElementChild), a(window, "visibilitychange", function () {
-                "visible" === document.visibilityState ? x.boot() : x.stop()
-            }), this.set_default_position(), "boolean" == typeof c.accelerate && (this.accelerate = c.accelerate), this
-        },
-        stop: function () {
-            clearInterval(x.time)
-        },
-        boot: function () {
-            h && "boolean" == typeof h.autoplay && !1 === h.autoplay || (null !== x.time && clearInterval(x.time), x.autoplay())
-        },
-        children: function (r, a) {
-            var l;
-            if (r) return l = [],
-                function t(e) {
-                    for (var n = (e || r).children, i = 0; i < n.length; i++) {
-                        var o = n[i];
-                        o && o.tagName.toLowerCase() === a ? l.push(o) : o && t(o)
-                    }
-                }(), l
-        },
-        add: function (r) {
-            r && !x.loadEnd && (clearTimeout(null), setTimeout(function () {
-                var t = x.children(r, "img");
-                if (t) {
-                    for (var e = 0; e < t.length; e++) {
-                        var n, i, o = t[e];
+        }
+    }
+    var str_is_empty = function (str) {
+        if (!str || typeof str !== "string") {
+            return true;
+        }
+        return str.trim().length === 0;
+    }
+    var array_not_empty = function (arr) {
+        return (arr && arr.length > 0);
+    }
+    var is_array = function (arr, check_blank) {
+        if (undefined === check_blank) {
+            check_blank = false
+        }
+        return arr && typeof arr === "object" && (check_blank ? array_not_empty(arr) : arr.length !== undefined)
+    }
+    var is_function = function (f) {
+        return f && typeof f === "function";
+    }
+    var is_str = function (str) {
+        if (str_is_empty(str)) {
+            return false;
+        } else {
+            return Object.prototype.toString.call(str) === '[object String]'
+        }
+    }
+    var get_style = function (el, prop) {
+        var _el = undefined;
+        if (!el) {
+            return prop;
+        } else if (is_document(el)) {
+            _el = el;
+        } else {
+            _el = el.$el;
+        }
+        if (!prop) {
+            return _el.getBoundingClientRect();
+        } else if (prop && typeof prop === "string") {
+            _el.getBoundingClientRect()[prop];
+        }
+    }
+    var has_class = function (el, class_name) {
+        return el.classList.contains(class_name);
+    }
+    var is_window = function (e) {
+        return e && e === window;
+    }
+    var is_nunber = function (e) {
+        return isNaN(e);
+    }
+    /**声明响应式 */
+    var to_ref = function (target, key, callback) {
+        if (!target && !key && typeof key !== "string" && !target[key]) {
+            return;
+        }
+        Object.defineProperty(target, key, {
+            set: function (newValue) {
+                if (is_function(callback)) {
+                    callback.call(target, [newValue])
+                }
+            }
+        })
+    }
+    var $ = function (o, parent) {
+        if (parent) {
+            root = parent;
+            ctx = root.text();
+        }
+        var _el = undefined;
+        if (o === undefined) {
+            _el = document.createDocumentFragment();
+        } else if (is_document(o)) {
+            _el = o;
+        } else if (!str_is_empty(o)) {
+            var CLASS = /^[.]/g.test(o);
+            var ID = /^[#]/g.test(o);
+            if (CLASS || ID) {
+                var els = document.querySelectorAll(o),
+                    len = els.length;
+                _el = len === 1 ? els[0] : els;
+            } else if (/<[a-z]+[1-6]?\b[^>]*>(.*?)|<\/[a-z]+[1-6]?>/g.test(o)) {
+                try {
+                    var parse = new DOMParser().parseFromString(o, "text/html");
+                    _el = parse.body.firstChild;
+                } catch (err) {
+                    console.error("dom 解析失败", err);
+                }
+            } else {
+                var els = document.querySelectorAll(o);
+                if (els) {
+                    var len = els.length;
+                    _el = len === 1 ? els[0] : els;
+                }
+            }
+        } else {
+            _el = o.$el;
+        }
+        var g = {
+            enableReactModel: false,
+            $el: _el,
+            events: [],
+            id: null,
+            setId: function (id) {
+                if (id) {
+                    this.id = id;
+                }
+            },
+            getId: function () {
+                return this.id;
+            },
+            ready: function (call) {
+                if (is_function(call)) {
+                    if (is_window(this.$el)) {
+                        this.$el.onload = function () {
+                            call(this.$el);
+                        }
+                    } else if (is_document(this.$el)) {
                         try {
-                            o.getAttribute("src") || (n = c.lazy.prop || "data-src", i = o.getAttribute(n), o.setAttribute("src", i), o.removeAttribute(n), o.classList.remove("lazy"))
-                        } catch (t) {
-                            console.error(t)
+                            this.$el.addEventListener("DOMContentLoaded", function () {
+                                call(this.$el);
+                            });
+                        } catch (err) {
+                            void (err);
                         }
                     }
-                    r.classList.remove("lazy"), document.querySelectorAll(b + ">.swiper-wrapper .lazy").length <= 0 && (x.loadEnd = !0)
                 }
-            }, Math.min(c.duration || 0, 100)))
-        },
-        _prev: function () {
-            this.turnOff && (this.index--, this.slide_to(), this.thord(this))
-        },
-        _next: function () {
-            this.turnOff && (this.index++, this.slide_to(), this.thord(this))
-        },
-        thord: function (t) {
-            var e;
-            t && 300 < t.duration && (t.turnOff = !1, e = setTimeout(function () {
-                t.turnOff = !0, clearTimeout(e), e = null
-            }, t.duration))
-        },
-        play: function () {
-            var t = this;
-            if (p) {
-                t.curIndex = t.index === t.num ? 0 : t.index;
-                var e = p.childNodes,
-                    n = e[x.curIndex],
-                    i = {
-                        curNodes: [],
-                        siblings: [],
-                        curIndex: t.curIndex
-                    };
-                if (f) {
-                    var o = f.childNodes;
-                    if (c.pagination && f && c.pagination.el)
-                        for (var r = 0; r < o.length; r++) r === x.curIndex ? (i.curNodes.push(e[t.curIndex]), 0 === t.curIndex && i.curNodes.push(p.lastChild), o[r].classList.add("pagination-items-active")) : (o[r].classList.remove("pagination-items-active"), i.siblings.push(e[r]))
-                }
-                c.lazy && 0 !== Object.keys(c.lazy).length && t.add(n), c && c.on && "function" == typeof c.on.change && (t.timer = setTimeout(function () {
-                    c.on.change(i), clearTimeout(t.timer)
-                }, t.duration))
-            }
-        },
-        css: function (t, e, n) {
-            t && e && (I(t, e), n) && "function" == typeof n && n()
-        },
-        slide_to: function () {
-            var t, e = this;
-            return (c.loop ? e.index > e.num : e.index > e.num - 1) ? (e.transform(t = 0, 0), e.index = c.loop ? 1 : 0, n(b)) : e.index < 0 && (c.loop && (t = e.is_horizontal ? e.num * e.width : e.num * e.height, e.transform(t, 0)), e.index = e.num - 1, n(b)), e.duration = l, t = e.is_horizontal ? e.index * e.width : e.index * e.height, e.transform(t, e.duration), x.setPosition(), e
-        },
-        is_horizontal: function () {
-            this.is_horizontal = !c.direction || "horizontal" === c.direction.toLowerCase()
-        },
-        set_default_position: function (_t) {
-            var t = true || t;
-            var e = c.duration || 300;
-            t || (e = 0), this.goto(e)
-        },
-        goto: function (t, e) {
-            var n = this.index * (this.is_horizontal ? this.width : this.height);
-            this.transform(n, t), this.position = n
-        },
-        transform: function (t, e) {
-            var n = this,
-                i = null;
-            n.accelerate ? i = {
-                transform: n.is_horizontal ? "translate3d(" + -t + "px,0px,0px)" : "translate3d(0px," + -t + "px,0px)",
-                position: "absolute",
-                left: 0,
-                top: 0,
-                backfaceVisibility: "hidden",
-                transition: "all " + e + "ms " + s
-            } : (i = {
-                transform: "translate3d(0px,0px,0px)",
-                position: "absolute",
-                backfaceVisibility: "hidden",
-                transition: "all " + e + "ms " + s
-            })[n.is_horizontal ? "left" : "top"] = -t + "px", n.css(p, i), n.play()
-        },
-        touch_init: function () {
-            i() ? (a(d, "touchstart", x.start, !1), a(document, "touchend", x.end, !1)) : (a(d, "pointerdown", x.start, !1), a(d, "pointerleave", x.stop, !1), a(document, "pointerup", x.end, !1))
-        },
-        link_handler: function (t) {
-            var e, n = x.children(p, "a");
-            for (e in n) "object" == typeof n[e] && (n[e].onclick = t ? function (t) {
-                t.preventDefault()
-            } : function () { })
-        },
-        set_drab: function (t) {
-            I(p, {
-                cursor: t ? "grab" : "default"
-            })
-        },
-        checked: function (t) {
-            return !(-1 === Math.floor(t))
-        },
-        start: function (t) {
-            var e;
-            t && (x.stop(), t.stopPropagation(), /Firefox/i.test(navigator.userAgent) && t.preventDefault(), e = t.touches ? t.touches.length - 1 : 0, x.touchX = x.is_horizontal ? t.clientX || t.targetTouches[e].clientX : t.clientY || t.targetTouches[e].clientY, i() ? a(this, "touchmove", x.move, !1) : 1 === t.which && (t.preventDefault(), a(document, "pointermove", x.move, !1), x.link_handler(!1), x.set_drab(!0)))
-        },
-        move: function (t) {
-            t.stopPropagation();
-            var e = c.loop;
-            try {
-                t.preventDefault();
-                var n, i = x.is_horizontal ? t.clientX || (t.touches ? t.targetTouches[0].clientX : 0) : t.clientY || (t.touches ? t.targetTouches[0].clientY : 0),
-                    o = i - x.touchX - x.position,
-                    r = x.is_horizontal ? x.width : x.height,
-                    a = (i - x.touchX) / r,
-                    l = x.checked(a) ? -r / 10 : r + 100,
-                    s = (x.min(i) && ((n = Math.abs(parseInt((o - l) / r))) > x.num ? x.index = x.num : x.index = n, x.link_handler(!0)), Math.abs(o) >= (e ? x.num : x.num - 1) * r);
-                t.target;
-                e ? s ? (x.position = 0, x.index = 0, x.transform(0, 0, 0)) : 0 < o ? (x.position = x.num * r, x.transform(x.position, 0, 0), x.index = x.num) : x.transform(-o, 0) : (s && (x.index = x.num - 1), x.transform(-o, 0))
-            } catch (t) {
-                x.transform(-o, 0)
-            }
-        },
-        end: function (t) {
-            t.stopPropagation(), x.transform(x.index * (x.is_horizontal ? x.width : x.height), c.duration || 300), x.prevIndex = x.index, x.setPosition(), e(d, "touchmove", x.move), e(document, "pointermove", x.move), e(d, "pointermove", x.move), x.set_drab(!1), x.boot()
-        },
-        min: function (t) {
-            return .1 <= Math.abs(t - this.touchX) / x.width
-        },
-        setPosition: function () {
-            this.position = this.index * (this.is_horizontal ? this.width : this.height)
-        }
-    }, _ = null,
-        function () {
-            var t = parseFloat(c.gap || 0),
-                e = void 0,
-                n = (y.is_horizontal(), 2 !== arguments.length ? u = ".simple-swiper-container" : h = c, z("div", {
-                    class: "swiper-wrapper"
-                })),
-                e = z(),
-                i = z("div", {
-                    class: "swiper-slider"
-                });
-            if (g) {
-                try {
-                    var o = w(g, d, t, !0);
-                    e.appendChild(o)
-                } catch (t) { }
-                if (c.loop && (t = g[0].cloneNode(!0), e.appendChild(t)), i.appendChild(e), n.appendChild(i), d.replaceChild(n, v.wrap), p = i, (f = document.querySelector(c && c.pagination ? c.pagination.el : null)) && c.pagination && c.pagination.el) {
-                    for (var r = v.child.length, a = z(), l = 0; l < r; l++) {
-                        var s = z("span", {
-                            class: "pagination-items"
-                        });
-                        a.appendChild(s)
-                    }
-                    f.appendChild(a)
-                }
-                _ = y.init()
-            }
-        }(), _;
-
-    function w(t, e, n, i) {
-        var n = 0 | _n,
-            i = false || i;
-        var o, r = document.createDocumentFragment();
-        for (o in t) {
-            var a = t[o];
-            y.is_horizontal ? I(a, {
-                width: Math.max(C(e, "width") - 2 * n, 0) + "px",
-                height: "100%",
-                float: "left",
-                marginLeft: n + "px",
-                marginRight: n + "px"
-            }) : I(a, {
-                width: rootWidth + "px",
-                height: Math.max(C(e, "height") - 2 * n, 0) + "px",
-                marginTop: n / 2 + "px",
-                marginBottom: n / 2 + "px"
-            }), i && (a.classList.add("lazy"), r.appendChild(a))
-        }
-        if (i) return r
-    }
-
-    function z(t, e) {
-        if (!t && !e) return document.createDocumentFragment();
-        var n = document.createElement(t);
-        if (e)
-            for (var i in e) n.setAttribute(i, e[i]);
-        return n
-    }
-
-    function k(t) {
-        return !t || "" === t.trim()
-    }
-
-    function I(t, e) {
-        try {
-            if (t && e)
-                for (var n in e) t.style[n] = e[n]
-        } catch (t) { }
-    }
-
-    function C(t, e) {
-        return Math.ceil(parseFloat(window.getComputedStyle(t)[e])) || t.getBoundingClientRect()[e]
-    }
-    console.error("找不到父容器", u)
-}); (function (t, e) {
-    t ? void 0 === t.__proto__ ? (t.SimSwiper = e, SimSwiper) : "undefined" != typeof module ? module.exports = e : t.__proto__.SimSwiper = e : JSwiper = e
-})(this, function (u, c) {
-    var n, o, r, a, e, i, d, h, p, f, l, s, m, v, g, x, y, _, b = u;
-    if (document.querySelector(u)) return n = function (t) {
-        var e;
-        c && !c.loop || (e = null, "string" == typeof t ? e = document.querySelector(t) : t.nodeType && (e = t), C(e, "top"))
-    }, c = c || {
-        loop: !0,
-        duration: 300,
-        autoplay: !0,
-        easing: "ease"
-    }, o = function (t, e) {
-        var n = !1;
-        return t.length && t.forEach(function (t) {
-            t === e && (n = !0)
-        }), n
-    }, r = ["visibilitychange", "scroll", "touchstart", "pointerup", "pointermove", "pointerleave", "pointerdown", "transitionend", "click", "touchmove", "touchend", "mouseup", "mousedown", "mouseleave", "mousemove", "mouseout", "resize", "keydown"], a = function (t, e, n, i) {
-        t && "object" == typeof t && e && "string" == typeof e && o(r, e) && t.addEventListener(e, n, {
-            passive: i || !1,
-            capture: i
-        })
-    }, e = function (t, e, n) {
-        t && "object" == typeof t && e && "string" == typeof e && o(r, e) && t.removeEventListener(e, n, /Trident/i.test(navigator.userAgent) || i())
-    }, i = function () {
-        return /Android|iPhone|iPad|X11|Mac OS X/i.test(navigator.userAgent)
-    }, d = document.querySelector(u), f = p = null, l = (h = c) && c.duration ? c.duration : 300, s = c && c.easing ? c.easing : "ease", m = !!c && c.effect && "cube" === c.effect, v = (function (t, e) {
-        var n, i, o = {
-            child: null,
-            self: null,
-            wrap: null
-        };
-        if (t && "string" == typeof t ? (n = /^./g.test(t), i = /^#/g.test(t), o.self = i ? document.getElementById(t.replace(/#/, "")) : n ? document.getElementsByClassName(t.replace(/./, ""))[0] : document.getElementsByTagName(t)) : o.self = t, o.self)
-            for (var r = o.self.children, a = 0; a < r.length; a++) {
-                var l = r[a];
-                if (l.className === e.replace(".", "")) {
-                    var s = l.children;
-                    void 0 === Array.from ? o.child = (function (t) {
-                        if (!t) return [];
-                        for (var e = [], n = 0, i = t.length; n < i; n++) e.push(t[n]);
-                        return e
-                    })(s) : o.child = Array.from(s), o.wrap = l;
-                    break
-                }
-            }
-        return o
-    })(u, ".swiper-wrapper"), g = v.child, y = {
-        index: 0,
-        width: 0,
-        height: 0,
-        num: 1,
-        duration: void 0,
-        time: x = null,
-        curIndex: 0,
-        touchX: 0,
-        position: 0,
-        prevIndex: 0,
-        offIndex: -1,
-        loadEnd: !1,
-        prev: null,
-        next: null,
-        accelerate: !0,
-        timer: null,
-        turnOff: !0,
-        autoplay: function () {
-            var t = "number" == typeof h.autoplay ? h.autoplay : 3500;
-            x.time = setInterval(function () {
-                x._next()
-            }, t > x.duration ? t : 1400)
-        },
-        init: function () {
-            var e = this;
-
-            function t() {
-                var t = p.children;
-                e.is_horizontal ? (e.width = C(d, "width"), I(p, {
-                    width: m ? "100%" : e.width * (c && c.loop ? g.length + 1 : g.length) + "px"
-                })) : (e.height = C(d, "height"), I(p, {
-                    height: e.height * (c && c.loop ? g.length + 1 : g.length) + "px"
-                })), w(t, d, c.gap, !1), e.set_default_position(!1)
-            }
-            e.prev = this._prev, e.next = this._next, e.lastNode = p.lastChild, (x = e).duration = l, x.num = g.length, t();
-            try {
-                a(window, "resize", function () {
-                    I(p, {
-                        transition: "all 0s"
-                    }), t()
-                }), c && c.button && (c.button.prev && a(document.querySelector(b + ">" + c.button.prev), "click", function () {
-                    e._prev()
-                }), c && c.button.next && a(document.querySelector(b + ">" + c.button.next), "click", function () {
-                    e._next()
-                }, !1), k(c.button.prevKey) || a(document, "keydown", function (t) {
-                    c.button.prevKey === t.key ? (t.preventDefault(), x._prev()) : k(c.button.nextKey) || t.key !== c.button.nextKey || (t.preventDefault(), x._next())
-                }))
-            } catch (t) {
-                throw new Error(t)
-            }
-            if (h.autoplay && x.boot(), c.disabvarouch || this.touch_init(), h.pagination && f && void 0 !== h.pagination.el && (f.childNodes[x.curIndex].classList.add("pagination-items-active"), h.pagination.click) && !1 !== h.pagination.click)
-                for (var n = f.childNodes, i = 0; i < n.length; i++) n[i].index = i, n[i].onclick = function () {
-                    x.index = x.curIndex = this.index, x.goto()
-                };
-            return void 0 !== c.init && "function" == typeof c.init && c.init({
-                el: p.childNodes[x.curIndex],
-                index: x.curIndex
-            }), this.add(p.firstElementChild), c && c.loop && this.add(p.lastElementChild), a(window, "visibilitychange", function () {
-                "visible" === document.visibilityState ? x.boot() : x.stop()
-            }), this.set_default_position(), "boolean" == typeof c.accelerate && (this.accelerate = c.accelerate), this
-        },
-        stop: function () {
-            clearInterval(x.time)
-        },
-        boot: function () {
-            h && "boolean" == typeof h.autoplay && !1 === h.autoplay || (null !== x.time && clearInterval(x.time), x.autoplay())
-        },
-        children: function (r, a) {
-            var l;
-            if (r) return l = [],
-                function t(e) {
-                    for (var n = (e || r).children, i = 0; i < n.length; i++) {
-                        var o = n[i];
-                        o && o.tagName.toLowerCase() === a ? l.push(o) : o && t(o)
-                    }
-                }(), l
-        },
-        add: function (r) {
-            r && !x.loadEnd && (clearTimeout(null), setTimeout(function () {
-                var t = x.children(r, "img");
-                if (t) {
-                    for (var e = 0; e < t.length; e++) {
-                        var n, i, o = t[e];
-                        try {
-                            o.getAttribute("src") || (n = c.lazy.prop || "data-src", i = o.getAttribute(n), o.setAttribute("src", i), o.removeAttribute(n), o.classList.remove("lazy"))
-                        } catch (t) {
-                            console.error(t)
+                return undefined;
+            },
+            has: function (func1, func2) {
+                // 判断当前元素是否存在
+                if (is_function(func1)) {
+                    if (is_array(this.$el)) {
+                        if (this.$el.length > 0) {
+                            func1.call(this.$el, []);
+                        } else {
+                            if (func2 && is_function(func2)) {
+                                func2.call(this, []);
+                            }
+                        }
+                    } else {
+                        if (this.$el) {
+                            func1.call(this.$el, []);
+                        } else {
+                            if (func2 && is_function(func2)) {
+                                func2.call(this, []);
+                            }
                         }
                     }
-                    r.classList.remove("lazy"), document.querySelectorAll(b + ">.swiper-wrapper .lazy").length <= 0 && (x.loadEnd = !0)
                 }
-            }, Math.min(c.duration || 0, 100)))
-        },
-        _prev: function () {
-            this.turnOff && (this.index--, this.slide_to(), this.thord(this))
-        },
-        _next: function () {
-            this.turnOff && (this.index++, this.slide_to(), this.thord(this))
-        },
-        thord: function (t) {
-            var e;
-            t && 300 < t.duration && (t.turnOff = !1, e = setTimeout(function () {
-                t.turnOff = !0, clearTimeout(e), e = null
-            }, t.duration))
-        },
-        play: function () {
-            var t = this;
-            if (p) {
-                t.curIndex = t.index === t.num ? 0 : t.index;
-                var e = p.childNodes,
-                    n = e[x.curIndex],
-                    i = {
-                        curNodes: [],
-                        siblings: [],
-                        curIndex: t.curIndex
-                    };
-                if (f) {
-                    var o = f.childNodes;
-                    if (c.pagination && f && c.pagination.el)
-                        for (var r = 0; r < o.length; r++) r === x.curIndex ? (i.curNodes.push(e[t.curIndex]), 0 === t.curIndex && i.curNodes.push(p.lastChild), o[r].classList.add("pagination-items-active")) : (o[r].classList.remove("pagination-items-active"), i.siblings.push(e[r]))
+                return this;
+            },
+            add_attr: function (node, k, v, is_class, id) {
+                if (is_class === undefined) {
+                    is_class = false;
                 }
-                c.lazy && 0 !== Object.keys(c.lazy).length && t.add(n), c && c.on && "function" == typeof c.on.change && (t.timer = setTimeout(function () {
-                    c.on.change(i), clearTimeout(t.timer)
-                }, t.duration))
-            }
-        },
-        css: function (t, e, n) {
-            t && e && (I(t, e), n) && "function" == typeof n && n()
-        },
-        slide_to: function () {
-            var t, e = this;
-            return (c.loop ? e.index > e.num : e.index > e.num - 1) ? (e.transform(t = 0, 0), e.index = c.loop ? 1 : 0, n(b)) : e.index < 0 && (c.loop && (t = e.is_horizontal ? e.num * e.width : e.num * e.height, e.transform(t, 0)), e.index = e.num - 1, n(b)), e.duration = l, t = e.is_horizontal ? e.index * e.width : e.index * e.height, e.transform(t, e.duration), x.setPosition(), e
-        },
-        is_horizontal: function () {
-            this.is_horizontal = !c.direction || "horizontal" === c.direction.toLowerCase()
-        },
-        set_default_position: function (t) {
-            var _t = true || t;
-            var e = c.duration || 300;
-            _t || (e = 0), this.goto(e)
-        },
-        goto: function (t, e) {
-            var n = this.index * (this.is_horizontal ? this.width : this.height);
-            this.transform(n, t), this.position = n
-        },
-        transform: function (t, e) {
-            var n = this,
-                i = null;
-            n.accelerate ? i = {
-                transform: n.is_horizontal ? "translate3d(" + -t + "px,0px,0px)" : "translate3d(0px," + -t + "px,0px)",
-                position: "absolute",
-                left: 0,
-                top: 0,
-                backfaceVisibility: "hidden",
-                transition: "all " + e + "ms " + s
-            } : (i = {
-                transform: "translate3d(0px,0px,0px)",
-                position: "absolute",
-                backfaceVisibility: "hidden",
-                transition: "all " + e + "ms " + s
-            })[n.is_horizontal ? "left" : "top"] = -t + "px", n.css(p, i), n.play()
-        },
-        touch_init: function () {
-            i() ? (a(d, "touchstart", x.start, !1), a(document, "touchend", x.end, !1)) : (a(d, "pointerdown", x.start, !1), a(d, "pointerleave", x.stop, !1), a(document, "pointerup", x.end, !1))
-        },
-        link_handler: function (t) {
-            var e, n = x.children(p, "a");
-            for (e in n) "object" == typeof n[e] && (n[e].onclick = t ? function (t) {
-                t.preventDefault()
-            } : function () { })
-        },
-        set_drab: function (t) {
-            I(p, {
-                cursor: t ? "grab" : "default"
-            })
-        },
-        checked: function (t) {
-            return !(-1 === Math.floor(t))
-        },
-        start: function (t) {
-            var e;
-            t && (x.stop(), t.stopPropagation(), /Firefox/i.test(navigator.userAgent) && t.preventDefault(), e = t.touches ? t.touches.length - 1 : 0, x.touchX = x.is_horizontal ? t.clientX || t.targetTouches[e].clientX : t.clientY || t.targetTouches[e].clientY, i() ? a(this, "touchmove", x.move, !1) : 1 === t.which && (t.preventDefault(), a(document, "pointermove", x.move, !1), x.link_handler(!1), x.set_drab(!0)))
-        },
-        move: function (t) {
-            t.stopPropagation();
-            var e = c.loop;
-            try {
-                t.preventDefault();
-                var n, i = x.is_horizontal ? t.clientX || (t.touches ? t.targetTouches[0].clientX : 0) : t.clientY || (t.touches ? t.targetTouches[0].clientY : 0),
-                    o = i - x.touchX - x.position,
-                    r = x.is_horizontal ? x.width : x.height,
-                    a = (i - x.touchX) / r,
-                    l = x.checked(a) ? -r / 10 : r + 100,
-                    s = (x.min(i) && ((n = Math.abs(parseInt((o - l) / r))) > x.num ? x.index = x.num : x.index = n, x.link_handler(!0)), Math.abs(o) >= (e ? x.num : x.num - 1) * r);
-                t.target;
-                e ? s ? (x.position = 0, x.index = 0, x.transform(0, 0, 0)) : 0 < o ? (x.position = x.num * r, x.transform(x.position, 0, 0), x.index = x.num) : x.transform(-o, 0) : (s && (x.index = x.num - 1), x.transform(-o, 0))
-            } catch (t) {
-                x.transform(-o, 0)
-            }
-        },
-        end: function (t) {
-            t.stopPropagation(), x.transform(x.index * (x.is_horizontal ? x.width : x.height), c.duration || 300), x.prevIndex = x.index, x.setPosition(), e(d, "touchmove", x.move), e(document, "pointermove", x.move), e(d, "pointermove", x.move), x.set_drab(!1), x.boot()
-        },
-        min: function (t) {
-            return .1 <= Math.abs(t - this.touchX) / x.width
-        },
-        setPosition: function () {
-            this.position = this.index * (this.is_horizontal ? this.width : this.height)
-        }
-    }, _ = null,
-        function () {
-            var t = parseFloat(c.gap || 0),
-                e = void 0,
-                n = (y.is_horizontal(), 2 !== arguments.length ? u = ".simple-swiper-container" : h = c, z("div", {
-                    class: "swiper-wrapper"
-                })),
-                e = z(),
-                i = z("div", {
-                    class: "swiper-slider"
-                });
-            if (g) {
-                try {
-                    var o = w(g, d, t, !0);
-                    e.appendChild(o)
-                } catch (t) { }
-                if (c.loop && (t = g[0].cloneNode(!0), e.appendChild(t)), i.appendChild(e), n.appendChild(i), d.replaceChild(n, v.wrap), p = i, (f = document.querySelector(c && c.pagination ? c.pagination.el : null)) && c.pagination && c.pagination.el) {
-                    for (var r = v.child.length, a = z(), l = 0; l < r; l++) {
-                        var s = z("span", {
-                            class: "pagination-items"
-                        });
-                        a.appendChild(s)
+                if (id !== ID_VERSION) {
+                    throw new Error();
+                }
+                if (is_document(node)) {
+                    if (is_class) {
+                        node.classList.add(v);
+                    } else {
+                        node.setAttribute(k, v);
                     }
-                    f.appendChild(a)
                 }
-                _ = y.init()
+                return undefined;
+            },
+            eq: function (index) {
+                if (is_nunber(index) || index < 0) {
+                    return this;
+                } else if (this.$el) {
+
+                    this.$el = this.$el[index];
+                }
+                return this;
+            },
+            siblings: function (name) {
+                var t = this;
+                if (str_is_empty(name)) {
+                    return t;
+                }
+                var _el = t.$el;
+                var CLASS = /^[.]/g.test(name);
+                var ID = /^[#]/g.test(name);
+
+                function find_sib(el) {
+                    var children = el.parentElement.children,
+                        res = [];
+                    if (children && children.length) {
+                        var i = 0,
+                            len = children.length;
+                        while (i < len) {
+                            var element = children[i];
+                            if (element !== _el) {
+                                if (name) {
+                                    var type = CLASS ? 0 : (ID ? 1 : -1);
+                                    if (type === -1 && element.tageName.toLocaleLowerCase() === name) {
+                                        res.push(element);
+                                    } else {
+                                        res.push(element);
+                                    }
+                                } else {
+                                    res.push(element);
+                                }
+                            }
+                            i++;
+                        }
+                    }
+                    return res;
+                }
+                if (!is_array(_el) && is_document(_el)) {
+                    t.$el = find_sib(_el);
+                }
+                return t;
+            },
+            attr: function (prop) {
+                var t = this;
+                if (is_object(prop, true)) {
+                    set_props(this.$el, prop, function (e, k, v) {
+                        var is_class = k === "class";
+                        if (is_array(e, true)) {
+                            e.forEach(function (item) {
+                                t.add_attr(item, k, v, is_class, ID_VERSION);
+                            });
+                        } else {
+                            t.add_attr(e, k, v, is_class, ID_VERSION)
+                        }
+                    });
+                }
+                return this;
+            },
+            getAttr(prop_name, back_this) {
+                if (!prop_name || str_is_empty(prop_name) || back_this) {
+                    return this;
+                }
+                var t = this;
+                var s = t.$el;
+                var val;
+                if (s) {
+                    var n = null;
+                    if (is_document(s)) {
+                        n = s;
+                    } else if (is_array(s, true)) {
+                        n = s[0].getAttribute(prop_name);
+                    }
+                    val = n.getAttribute(prop_name);
+                }
+                return val;
+            },
+            className: function (id, name, add) {
+                if (ID_VERSION !== id || str_is_empty(name)) {
+                    return;
+                }
+                else if (is_array(this.$el, true)) {
+                    this.$el.forEach(function (item) {
+                        if (add) {
+                            item.classList.add(name);
+                        } else {
+                            item.classList.remove(name);
+                        }
+                    })
+                } else if (is_document(this.$el)) {
+                    if (add) {
+                        this.$el.classList.add(name);
+                    } else {
+                        this.$el.classList.remove(name);
+                    }
+                }
+            },
+            removeClass: function (name) {
+                this.className(ID_VERSION, name, false);
+                return this;
+            },
+            addClass: function (name) {
+                this.className(ID_VERSION, name, true);
+                return this;
+            },
+            delay: function (call, time) {
+                if (time < 0) {
+                    call();
+                    return this;
+                }
+                var _t = this.$el;
+                var node_list = [];
+                if (is_document(_t)) {
+                    node_list.push(_t);
+                } else if (is_array(_t)) {
+                    node_list = _t;
+                }
+                if (is_function(call)) {
+                    var t = setTimeout(function () {
+                        clearTimeout(t);
+                        node_list.forEach(function (item) {
+                            call.call(item);
+                        });
+                        t = null;
+                    }, time);
+                }
+                return this;
+            },
+            css: function (prop) {
+                if (is_object(prop, true)) {
+                    set_props(this.$el, prop, function (e, k, v) {
+                        if (is_array(e, true)) {
+                            e.forEach(function (item) {
+                                item.style[k] = v;
+                            });
+                        } else if (is_document(e)) {
+                            e.style[k] = v;
+                        }
+                    });
+                    return this;
+                } else {
+                    if (is_str(prop)) {
+                        return this.$el.style[prop];
+                    } else {
+                        console.error('invaild param');
+                        void (0);
+                    }
+                }
+            },
+            add: function (node) {
+                var _el = this.$el;
+                var tag = is_array(_el, true);
+                function _push(element, insert_content) {
+                    if (!insert_content) {
+                        return;
+                    }
+                    if (tag) {
+                        var i = 0,
+                            len = element.length;
+                        for (; i < len; i++) {
+                            element[i].appendChild(insert_content);
+                        }
+                    } else if (is_document(_el)) {
+                        element.appendChild(insert_content);
+                    }
+                }
+                if (is_array(node, true)) {
+                    var vm = $();
+                    node.forEach(function (e) {
+                        vm.add(e);
+                    });
+                    _push(this.$el, vm.$el);
+                } else if (is_document(node)) {
+                    _push(this.$el, node);
+                } else if (is_object(node) && node.$el !== undefined) {
+                    _push(this.$el, node.$el);
+                } else {
+                    void (0);
+                }
+                return this;
+            },
+            remove: function () {
+                var this_el = this.$el;
+                if (is_array(this_el, false)) {
+                    if (this_el.length > 0) {
+                        var parent = this_el[0].parentNode;
+                        this_el.forEach(function (item) {
+                            if (item) {
+                                parent.removeChild(item);
+                            }
+                        });
+                    }
+                } else {
+                    this_el.parentNode.removeChild(this_el);
+                }
+                return this;
+            },
+            clone: function (copy_child) {
+                if (undefined === copy_child) {
+                    copy_child = true;
+                }
+                if (is_array(this.$el, true)) {
+                    var arr = [];
+                    this.$el.forEach(function (e) {
+                        arr.push(e.cloneNode(copy_child));
+                    });
+                    return arr;
+                } else if (is_document(this.$el)) {
+                    return this.$el.cloneNode(copy_child);
+                } else {
+                    return this.$el;
+                }
+            },
+            size: function () {
+                if (!this.$el) {
+                    return 0;
+                } else if (is_array(this.$el)) {
+                    return this.$el.length;
+                } else {
+                    return 1;
+                }
+            },
+            children: function (name) {
+                var list = [];
+                var first_floor_child = this.$el.children;
+                if (!name) {
+                    this.$el = first_floor_child;
+                    return this;
+                }
+                var _find = function (node) {
+                    if (!node) {
+                        return this;
+                    }
+                    var len = node.length;
+                    var i = 0;
+                    if (!len) { return this; }
+                    for (; i < len; ++i) {
+                        var every_node = node[i];
+                        try {
+                            var _pirex = name.replace(".", "");
+                            if (array_not_empty(every_node.children, true)) {
+                                _find(every_node.children);
+                            }
+                            if (every_node.classList.contains(_pirex)) {
+                                list.push(every_node);
+                            }
+                        } catch (err) {
+                            console.error(err);
+                            void (err);
+                        }
+                    }
+                }
+                _find(first_floor_child);
+                this.$el = list;
+                return this;
+            },
+            each: function (call) {
+                if (is_function(call) && this.$el) {
+                    if (this.$el.length > 0) {
+                        for (var key in this.$el) {
+                            var item = this.$el[key];
+                            if (is_document(item)) {
+                                call.call(key, item);
+                            }
+                        }
+                    } else {
+                        console.error("当前集合不可迭代", this.$el);
+                    }
+                }
+                return this;
+            },
+            toggleClass: function (name) {
+                var t = this;
+                var temp_list = [];
+                if (is_array(t.$el, true)) {
+                    t.$el.forEach(function (item) {
+                        temp_list.push(item);
+                    });
+                } else if (is_document(t.$el)) {
+                    temp_list.push(t.$el);
+                } else {
+                    temp_list = null;
+                }
+                if (temp_list && temp_list.length > 0) {
+                    temp_list.forEach(function (item) {
+                        if (has_class(item, name)) {
+                            t.removeClass(name);
+                        } else {
+                            t.addClass(name);
+                        }
+                    })
+                }
+                return this;
+            },
+            text: function (val) {
+                var str_empty = str_is_empty(val);
+                if (is_document(this.$el)) {
+                    if (str_empty) {
+                        return this.$el.innerText;
+                    } else {
+                        this.$el.innerText = val;
+                        return this;
+                    }
+                } else if (is_array(this.$el, true)) {
+                    var contentText = "";
+                    this.$el.forEach(function (item) {
+                        if (str_empty) {
+                            contentText = contentText + item.innerText;
+                        } else {
+                            item.innerText = val;
+                        }
+                    });
+                    if (str_empty) {
+                        return contentText;
+                    } else {
+                        return this;
+                    }
+                }
+            },
+            get: function (idx) {
+                if (undefined === idx) {
+                    idx = 0;
+                }
+                if (this.$el && this.$el.length) {
+                    this.$el = this.$el[idx];
+                }
+                return this;
+            },
+            on: function (event, func, opt) {
+                if (!event || !func || typeof func !== "function") {
+                    console.error("params error");
+                    return;
+                }
+                var t = this;
+                var el = t.$el;
+                t.bind_event(ID_VERSION, el, function (e) {
+                    if (!e) {
+                        console.warn("无法为对象", e, "绑定事件");
+                        return;
+                    }
+                    var _opt = opt || {
+                        passive: false,
+                        capture: true
+                    };
+                    e.addEventListener(event, function (e) {
+                        func.call(el, e);
+                    }, _opt);
+                    t.events.push(func);
+                });
+                return this;
+            },
+            bind_event: function (number, el, call) {
+                if (number !== ID_VERSION) {
+                    throw new Error("禁止访问");
+                } else if (is_function(call) && (is_document(el) || is_window(call))) {
+                    call(el);
+                } else if (is_array(el, true)) {
+                    for (var ev in el) {
+                        var _el = el[ev];
+                        if (is_document(_el) && is_function(call)) {
+                            call(el[ev]);
+                        }
+                    }
+                }
+            },
+            off: function (event, fun) {
+                var _events = this.events;
+                if (_events.length === 0) {
+                    return;
+                }
+                this.bind_event(ID_VERSION, this.$el, function (el) { // 需要解决一下解绑后的句柄
+                    _events.forEach(function (func, index) {
+                        el.removeEventListener(event, fun, true);
+                        _events.splice(index, 1);
+                    })
+                });
+                return this;
+            },
+            hover: function (func, func2) {
+                if (is_function(func)) {
+                    this.on("mouseenter", func, {
+                        passive: false,
+                        capture: false
+                    });
+                }
+                if (is_function(func2)) {
+                    this.on("mouseleave", func2, {
+                        passive: false,
+                        capture: false
+                    });
+                }
+                return this;
+            },
+            press: function (func, func2) {
+                if (is_function(func)) {
+                    this.on("mousedown", func);
+                }
+                if (is_function(func2)) {
+                    this.on("mouseup", func2);
+                }
+            },
+            find: function (name) {
+                if (!name || str_is_empty(name)) { return this; }
+                else {
+                    var t = this;
+                    var thisEl = t.$el;
+                    var children = t.children(name);
+                    var tp = tagType(name);
+                    var list = new Array();
+                }
+                return this;
             }
-        }(), _;
-
-    function w(t, e, _n, _i) {
-        var n = 0 || _n,
-            i = _i || false;
-        var o, r = document.createDocumentFragment();
-        for (o in t) {
-            var a = t[o];
-            y.is_horizontal ? I(a, {
-                width: Math.max(C(e, "width") - 2 * n, 0) + "px",
-                height: "100%",
-                float: "left",
-                marginLeft: n + "px",
-                marginRight: n + "px"
-            }) : I(a, {
-                width: rootWidth + "px",
-                height: Math.max(C(e, "height") - 2 * n, 0) + "px",
-                marginTop: n / 2 + "px",
-                marginBottom: n / 2 + "px"
-            }), i && (a.classList.add("lazy"), r.appendChild(a))
+        };
+        return g;
+    }
+    if (!(el)) {
+        console.error("找不到父容器", el);
+    } else {
+        var root = $(el),
+            def_config = {
+                accelerate: false, //禁用硬件加速
+                direction: "horizontal", // 播放方向
+                ease: "ease", // 过渡动画
+                disabvarouch: false, // 关闭触摸
+                autoplay: true, // 自动播放
+                lazy: undefined, // 懒加载 {prop:xx,enable:boolean}
+                loop: true, // 无限循环
+                pagination: undefined, // 指示点
+                gap: 0, // 间隔
+                slide: null, // 滑块
+                num: 0, // 子滑块数量 包含复制的
+                realNum: 0, // 视觉滑块数量，不包含循环复制的
+                width: 0, // 父容器宽度
+                height: 0, // 父容器高度
+                duration: 300, // 过渡时间
+                parent: root, // 父容器
+                defaultIndex: 0, // 默认滑块显示下标
+                on: null,
+                realIndex: 0,
+                lazy: false
+            };
+        var base = {
+            rootEl: root.$el
+        };
+        Object.freeze(base);
+        if (conf && typeof conf === "object" && Object.keys(conf).length > 0) {
+            if (undefined === Object.assign) {
+                var result = {};
+                Object.keys(def_config).forEach(function (key) {
+                    result[key] = def_config[key];
+                });
+                Object.keys(conf).forEach(function (key) {
+                    result[key] = conf[key];
+                });
+                def_config = result;
+            } else {
+                Object.assign(def_config, conf);
+            }
         }
-        if (i) return r
-    }
+        conf = null;
+        def_config.is_mobile = (function () {
+            return (/Android|iPhone|iPad|X11|Mac OS X/i.test(navigator.userAgent));
+        })();
+        var TOUCH_EVENT = {
+            "down": def_config.is_mobile ? "touchstart" : "pointerdown",
+            "move": def_config.is_mobile ? "touchmove" : "pointermove",
+            "up": def_config.is_mobile ? "touchend" : "pointerup"
+        };
 
-    function z(t, e) {
-        if (!t && !e) return document.createDocumentFragment();
-        var n = document.createElement(t);
-        if (e)
-            for (var i in e) n.setAttribute(i, e[i]);
-        return n
-    }
+        var j = (function () {
+            var slider = $('<div class="swiper-slider"></div>');
+            def_config.slide = slider;
+            var swiper_items = root.children(".swiper-items");
+            if (def_config.lazy === true || is_object(def_config.lazy)) {
+                swiper_items.addClass("swiper-lazy");
+            }
+            swiper_items.remove();
+            var clone_swipers = swiper_items.clone(); // 最终复制的节点
+            if (def_config.loop) {
+                var last = swiper_items.get(0).clone();
+                clone_swipers.push(last);
+            }
+            var root_size = get_style($(el));
+            var size = clone_swipers.length;
+            var style_config = {
+                height: undefined,
+                width: undefined
+            };
 
-    function k(t) {
-        return !t || "" === t.trim()
-    }
+            $(el).children(".swiper-wrapper").add(slider); // 删除原来的
+            function set_children_layout() {
+                root_size = get_style($(el));
+                if (def_config.direction === "vertical") { // 判断方向
+                    style_config.width = root_size.width + "px";
+                    style_config.height = (root_size.height * size) + "px";
+                    $(el).addClass("vertical");
+                } else {
+                    style_config.height = root_size.height + "px";
+                    style_config.width = (root_size.width * size) + "px";
+                    $(el).addClass("horizontal");
+                }
+                $(el).children(".swiper-items").css({
+                    width: root_size.width + "px",
+                    height: root_size.height + "px"
+                });
+                def_config.width = root_size.width;
+                def_config.height = root_size.height;
+                slider.css(style_config);
+            }
+            slider.add(clone_swipers);
+            set_children_layout();
+            if (def_config.loop) {
+                def_config.num = size - 1;
+            } else {
+                def_config.num = size;
+            }
+            /** 空间 */
+            return {
+                set_children_layout: set_children_layout
+            }
+        });
+        def_config.slide = null;
+        var _j = new j();
+        function refresh_layout() {
+            get_style(def_config.slide.get(0));
+        }
 
-    function I(t, e) {
-        try {
-            if (t && e)
-                for (var n in e) t.style[n] = e[n]
-        } catch (t) { }
-    }
+        function init_swiper() {
+            var _target = {
+                index: 0,
+                translate: 0
+            }
+            var index = def_config.defaultIndex > def_config.num ? def_config.num - 1 : def_config.defaultIndex;
+            function prev(e) {
+                if (e) {
+                    e.stopPropagation();
+                    e.preventDefault();
+                }
+                index--;
+                if (index < 0) {
+                    index = def_config.num;
+                    animate(index * def_config.width, 0);
+                    refresh_layout();
+                    index = def_config.num - 1;
+                    animate(index * def_config.width, def_config.duration);
+                } else {
+                    animate(index * def_config.width, def_config.duration);
+                }
+                set_postion();
+            }
+            function lazy_load() {
+                var load_end = false;
+                var item_nodes = $(el + " .swiper-lazy");
+                var prop = def_config.lazy.prop || "data";
+                var len = item_nodes.size();
+                var index = 0;
+                function _(c) {
+                    var nEl = item_nodes.$el[c];
+                    var stack = [];
+                    function traverseNodes(node) {
+                        Array.from(node.children).forEach(function (child) {
+                            try {
+                                if (child && is_document(child) && child.nodeName.toLocaleLowerCase() === 'img') {
+                                    stack.push(child);
+                                }
+                            } catch (err) {
+                                console.error(err);
+                            }
+                            traverseNodes(child); // 递归遍历子节点
+                        });
+                    }
+                    traverseNodes(nEl);
+                    Array.from(stack).forEach(function (c) {
+                        var p = $(c),
+                            v = p.getAttr(prop);
+                        p.attr({
+                            src: v
+                        });
+                        if (c && is_document(c)) {
+                            c.removeAttribute(prop)
+                        }
+                    });
+                    index += 1;
+                    load_end = (index === len);
+                }
 
-    function C(t, e) {
-        return Math.ceil(parseFloat(window.getComputedStyle(t)[e])) || t.getBoundingClientRect()[e]
+                return {
+                    exc: function (index) {
+                        if (len <= 0 || index < 0 || load_end) { return; }
+                        _(index);
+                    }
+                }
+            }
+            // 设置页码
+            function set_page() {
+                var b = def_config.pagination;
+                var _el = undefined;
+                var clickable = true;
+                if (b && is_str(b)) {
+                    _el = b;
+                } else if (object_contains(b, "el")) {
+                    _el = b.el;
+                    clickable = b.click;
+                }
+                if (_el) {
+                    $(_el).has(function () {
+                        var idx = 0,
+                            len = def_config.num,
+                            _vm = $(),
+                            _this = $(this),
+                            active = "pagination-items-active";
+                        var click_item;
+                        function click_event(e, el) {
+                            $(el).addClass(active).siblings().removeClass(active);
+                            index = e;
+                            animate(e * def_config.width, def_config.duration, def_config.ease,
+                                set_postion);
+                        }
+                        while (idx < len) {
+                            if (idx === index) {
+                                click_item = $("<span index = " + idx + " class='pagination-items " +
+                                    active + "'></span>");
+                            } else {
+                                click_item = $("<span index=" + idx + " class='pagination-items'></span>");
+                            }
+                            if (clickable) {
+                                click_item.on("click", function () {
+                                    click_event(this.getAttribute("index").toNumber(), this);
+                                });
+                            }
+                            _vm.add(click_item);
+                            idx += 1;
+                        }
+                        _this.add(_vm);
+                        var children = _this.children();
+                        if (children.$el) {
+                            // 监听索引变化
+                            to_ref(_target, "index", function (e) {
+                                var _ridx = e[0] === def_config.num ? 0 : e[0];
+                                def_config.realIndex = _ridx;
+                                var i = 0;
+                                for (; i < len; i++) {
+                                    if (i === _ridx) {
+                                        children.$el[_ridx].classList.add(active);
+                                    } else {
+                                        children.$el[i].classList.remove(active);
+                                    }
+                                }
+                            });
+                        }
+
+                    });
+                }
+            }
+            function next(e) {
+                if (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+                index += 1;
+                if (index > def_config.num) {
+                    index = 0;
+                    animate(index * def_config.width, 0);
+                    refresh_layout();
+                    index = 1;
+                    animate(index * def_config.width, def_config.duration);
+                } else {
+                    animate(index * def_config.width, def_config.duration);
+                }
+                set_postion();
+            }
+            /** 初始化布局 */
+            function __init__layout() {
+                animate(index * def_config.width, 0);
+                if (object_contains(def_config.on, "init")) {
+                    def_config.on.init(this);
+                }
+                set_page();
+            }
+
+            function set_postion() {
+                endx = index * def_config.width;
+                _target.index = index;
+                _target.translate = -endx;
+                a.exc(index);
+                return;
+            }
+            var a = lazy_load();
+
+            if (object_contains(def_config.on, "change") && is_function(def_config.on.change)) {
+                to_ref(def_config, "realIndex", function (e) {
+                    def_config.on.change.call(this, def_config, e[0]);
+                })
+            }
+            /** 初始化前后切换按钮 */
+            function init_nav() {
+                if (object_contains(def_config, "button")) {
+                    if (object_contains(def_config['button'], "next")) {
+                        $(def_config['button'].next).on("click", next);
+                    }
+                    if (object_contains(def_config['button'], "prev")) {
+                        $(def_config['button'].prev).on("click", prev);
+                    }
+                    // 按键导航
+                    if (object_contains(def_config.navigator, "key") && def_config.navigator['key'] === true) {
+                        $(document).on("keydown", function (e) {
+                            if (!e.repeat) {
+                                if (e.keyCode === 39) {
+                                    next(e);
+                                } else if (e.keyCode === 37) {
+                                    prev(e);
+                                }
+                            }
+                        })
+                    }
+                }
+            }
+            /** 自动播放 */
+            var timer;
+            function auto_play() {
+                var delay_time = 2000;
+                if (object_contains(def_config, "autoplay")) {
+                    if (typeof def_config.autoplay === "number") {
+                        delay_time = def_config.autoplay;
+                    }
+                    if (!def_config.autoplay) {
+                        return;
+                    }
+                    timer = setInterval(function () {
+                        next();
+                    }, delay_time);
+                }
+            }
+            $(el).hover(function (e) {
+                clearInterval(timer);
+                timer = null;
+            }, function () {
+                auto_play()
+            });
+
+            function stop_play() {
+                clearInterval(timer);
+                timer = null;
+            }
+            /** 触摸 - 已修复多点触控问题 */
+            var is_press = false;
+            var startx = 0;
+            var endx = 0;
+            var is_left = false;
+            var movex = 0;
+            var startTime = null;
+            var _activeTouchId = null;
+
+            function animate(dis, duration, ease, call) {
+                if (undefined === ease) {
+                    ease = "ease";
+                }
+                def_config.slide.css({
+                    transition: "transform " + duration + "ms " + def_config.ease,
+                    transform: "translate3d(" + -(dis) + "px,0,0)",
+                    backfaceVisibility: "hidden"
+                });
+                if (is_function(call)) {
+                    call();
+                }
+            }
+            if (object_contains(def_config.on, "transition") && is_function(def_config.on.transition)) {
+                to_ref(_target, "translate", function (e) {
+                    var t = e[0];
+                    def_config.on.transition.call(_target, t)
+                });
+            }
+            function compute_index(dis) {
+                var thold = is_left ? 0.34 : -0.34;
+                var val = Math.abs(dis) / def_config.width;
+                var i = Math.round(val + thold);
+                return i;
+            }
+
+            function pre_defalut(e) {
+                if (!def_config.is_mobile && e) {
+                    e.preventDefault();
+                }
+            }
+            var isClick = true;
+            function touch_start(e) {
+                if (e.type !== TOUCH_EVENT['down'] && e.button !== 0) {
+                    return;
+                }
+                pre_defalut(e);
+                e.stopPropagation();
+                // 记录触控标识符，用于多点触控时追踪正确的触点
+                startTime = new Date().getTime();
+                var touch = def_config.is_mobile ? e.targetTouches[0] : e;
+                startx = touch.clientX;
+                _activeTouchId = touch.identifier !== undefined ? touch.identifier : null;
+                is_press = true;
+                var b_el = def_config.is_mobile ? this[0] : document;
+                $(b_el).on(TOUCH_EVENT["move"], function (e) {
+                    touch_move(e);
+                });
+            }
+
+            function touch_move(e) {
+                e.stopPropagation();
+                pre_defalut(e);
+                if (!is_press) {
+                    return;
+                }
+                // 多点触控：找到与初始触点匹配的触点，如果找不到则忽略
+                var x = def_config.is_mobile ? e.changedTouches[0].clientX : e.clientX;
+                movex = x - startx - endx;
+                _target.translate = movex;
+                is_left = (x - startx) < 0;
+                var max_translate = def_config.width * (def_config.num);
+                var bound = Math.abs(movex) > max_translate;
+                if (bound) {
+                    var v = 0;
+                    index = v;
+                    endx = v;
+                    animate(v, 0);
+                } else if (movex > 0) {
+                    index = def_config.num;
+                    endx = max_translate;
+                    animate(-movex, 0);
+                } else {
+                    animate(-movex, 0);
+                    index = compute_index(movex);
+                }
+            }
+
+            function touch_end(e) {
+                pre_defalut(e);
+                e.stopPropagation();
+                if (!is_press) {
+                    return;
+                }
+                is_press = false;
+                set_postion();
+                animate(index * def_config.width, def_config.duration, def_config.ease);
+            }
+            function __init__touch() {
+                if (true === def_config.disabvarouch) {
+                    return;
+                } else {
+                    var slider_el = $(el).children(".swiper-slider");
+                    slider_el.on(TOUCH_EVENT['down'], touch_start);
+                    def_config.is_mobile ? slider_el.on(TOUCH_EVENT["up"], touch_end) : $(document).on(TOUCH_EVENT["up"], touch_end);
+                }
+                set_postion();
+            }
+            __init__layout();
+            init_nav();
+            auto_play();
+            if (false === def_config.disabvarouch) {
+                __init__touch();
+            }
+            return {
+                to: function () {
+                    animate(index * def_config.width, 0);
+                }
+            }
+        }
+        var inits = new init_swiper(def_config);
+        var __time = null;
+        window.addEventListener("resize", function () {
+            clearTimeout(__time);
+            __time = setTimeout(function () {
+                _j.set_children_layout();
+                inits.to();
+            }, 220)
+        })
     }
-    console.error("找不到父容器", u)
+    return {
+        $: $,
+        ID_VERSION: ID_VERSION
+    };
 });
