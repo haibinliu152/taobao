@@ -3,24 +3,45 @@ branches: {
   }
 fileChange:
   /css:
-    newFile: !uuid 'd478e2a0a2ba3a2c1a065b37dd17a9f6c4cd49b0'
-    oldFile: !uuid '3e91136efc90a65efee825bb6842c3cf781bdbbd'
-  /css/swiper.min.css:
-    newFile: !uuid '421b3680737aa237cd9545712784e620e23378ab'
-    oldFile: !uuid '6ad5889c9b31cb8c19757d4ae3399134c50deaa9'
+    newFile: !uuid '08a18ca8fa82e2d1a575ff620540d7cd0d396395'
+    oldFile: !uuid 'd478e2a0a2ba3a2c1a065b37dd17a9f6c4cd49b0'
+  /css/main.css:
+    newFile: !uuid 'a5d5590b6b80f1bb9cc3de2746580d882889067c'
+    oldFile: null
+  /css/main.css.map:
+    newFile: !uuid 'd0a3a0416a50c4b453e466b69ef0a79f10f609d6'
+    oldFile: null
+  /css/main.min.css:
+    newFile: null
+    oldFile: !uuid 'e82ed04b781d7044eb053c619a4d7fcf600c7937'
+  /css/main.scss:
+    newFile: !uuid '283f3ac3fd021905a9ec2a9f066f4013fff93969'
+    oldFile: !uuid '9227a154aa23ec07d513dfc7cbb1560a43b00831'
+  /css/media.css:
+    newFile: !uuid '6c0acf5a43ee7a1a1b02905f57a7fa4875e61f9b'
+    oldFile: null
+  /css/media.css.map:
+    newFile: !uuid 'a57d7c91c4415cbc310629d08cc8c2d0964f1742'
+    oldFile: null
+  /css/media.min.css:
+    newFile: null
+    oldFile: !uuid '6156f2528dd7eb621f3e844490a86fbd3e7565ae'
   /index.html:
-    newFile: !uuid 'c4e83228fa3ca34aa2de53018e93eed00193232b'
-    oldFile: !uuid 'd0001bf228d9dd998c07ed825e33ef847141c051'
+    newFile: !uuid '0a96d5ffff25b3c11493135baee1e405d28721e1'
+    oldFile: !uuid 'c4e83228fa3ca34aa2de53018e93eed00193232b'
   /js:
-    newFile: !uuid 'ff370517038717d39bbc6a61906659e0b5cc7c6b'
-    oldFile: !uuid 'bca3e295215c0fa9bd5dbc1aa5f7a4b3743e2d0f'
+    newFile: !uuid '58861da68979ef9c485be6ac82d5a9daef1a24aa'
+    oldFile: !uuid 'ff370517038717d39bbc6a61906659e0b5cc7c6b'
   /js/main.js:
-    newFile: !uuid 'cdd8dc09677cfaba6e570cb0b92c128333d4994f'
-    oldFile: !uuid 'c153ba295af39fd4cd6978194c0b18b6846caf9a'
+    newFile: !uuid '4895c9f9e150e3ffd3473c684eda2c1c2d2911ee'
+    oldFile: !uuid 'cdd8dc09677cfaba6e570cb0b92c128333d4994f'
   /js/swiper.js:
-    newFile: !uuid '65033f6e3ca2c101491b98f531ac7f11a0e51245'
-    oldFile: !uuid 'b378b00f8256d671b1c456ff77908053d91313a9'
-gitCommitId: !uuid '02461fcc8020d4542c492589a3376d487e87f233'
+    newFile: null
+    oldFile: !uuid '65033f6e3ca2c101491b98f531ac7f11a0e51245'
+  /js/swiper.min.js:
+    newFile: !uuid '6a633aa9e08b9dff6f1d33769bb81e9a173d362f'
+    oldFile: null
+gitCommitId: !uuid '486714e1babf7ce794c633f195b76f077525aae6'
 renames: {
   }
-revisionId: 18
+revisionId: 19
