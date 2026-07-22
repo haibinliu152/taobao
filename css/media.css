@@ -1,0 +1,22 @@
+@media screen and (max-width: 1192px) {
+  html body .taobao-app .tb-main-body {
+    width: 990px;
+  }
+  html body .taobao-app .tb-main-body .tb-lead-left {
+    display: none;
+  }
+  html body .taobao-app .tb-main-body .body-first .tb-head-right {
+    float: none;
+    width: 100%;
+  }
+  html body .taobao-app .tb-main-body .body-first .user-info {
+    margin-left: 102px;
+  }
+}
+
+@keyframes fade_up {
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}/*# sourceMappingURL=media.css.map */

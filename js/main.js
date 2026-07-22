@@ -282,10 +282,9 @@ $(document).ready(function () {
                     el: ".pagehelper",
                     click: true
                 },
-                easing: "ease",
                 autoplay: 3500,
                 loop: true,
-                button: {
+                navigator: {
                     next: "#tb-slide-next",
                     prev: "#tb-slide-prev"
                 }
@@ -294,9 +293,9 @@ $(document).ready(function () {
             var vm = document.createDocumentFragment();
             var max = data.brand.length;
             $.each(data.brand, function (i, b) {
-                var a = $('<a class="link-pinpai clear" href="javascript:void(0)" style="color:' + (b.color || "black") + '> ${b.text} </a>');
+                var a = $(`<a class="link-pinpai clear" href="javascript:void(0)" style="color:${(b.color || "black")}">${b.text}  </a>`);
                 if (i > 0 && i < max) {
-                    var c = $('<a class="pip clear">  </a>');
+                    var c = $(`<a class="pip clear" >|</a>`);
                     vm.appendChild(c[0]);
                 }
                 if (a[0]) {
@@ -356,10 +355,10 @@ $(document).ready(function () {
                 vm.appendChild(card[0]);
             });
             root.append(vm);
-            // init swiper
             new SimSwiper("#user-buy-info", {
-                loop: false,
+                loop: true,
                 autoplay: 4000,
+                direction: "vertical"
             })
         }
         function render_role() {
@@ -388,7 +387,7 @@ $(document).ready(function () {
                     '<img src="' + img + '" alt="none">' +
                     '</div>' +
                     '<div class="more-item-detail clear">' +
-                    '<span class="more-item-name">' + (img_label ? "<img src=" + img_label + "/>" : img_label) + ' ' + name + '</span>' +
+                    '<span class="more-item-name">' + (img_label ? "<img src=" + img_label + "/>" : img_label) + name + '</span>' +
                     '<span class="more-item-price">' + _price + '</span>' +
                     '</div>' +
                     '</a>' +

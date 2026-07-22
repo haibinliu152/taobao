@@ -1,5 +1,5 @@
 @import url("font.css");
-@import url("media.min.css");
+@import url("media.css");
 $color01: #eee;
 $bg01: #FFFFFF;
 $bg02: #F7F9FA;
@@ -20,6 +20,7 @@ $fontColor02: #868686;
 }
 
 body {
+
     .animated {
         transition: all .23s ease;
     }
@@ -27,11 +28,9 @@ body {
     .animated_fade_up {
         animation-name: fade_up;
         animation-duration: .3s;
-        
         animation-iteration-count: 1;
         animation-fill-mode: forwards;
     }
-
 
     a.common-link {
         display: flex;
@@ -41,7 +40,7 @@ body {
         justify-content: center;
     }
 
-    a {
+    .tb-head-right .tb-pinpai .pip a {
         &:hover {
             color: $fontColor;
         }
@@ -309,11 +308,12 @@ body {
         }
 
         .tb-main-body {
-            .bottom-tips{
+            .bottom-tips {
                 width: 100%;
                 height: fit-content;
                 text-align: center;
             }
+
             .i-font {
                 height: 16px;
                 display: block;
@@ -393,6 +393,15 @@ body {
                 width: (1138px - 280px);
                 background-color: #ffffff;
 
+                .link-pinpai {
+                    text-decoration: none;
+                    color: rgb(94, 94, 94);
+
+                    &:hover {
+                        text-decoration: underline;
+                    }
+                }
+
                 .tb-pinpai {
                     @include radius(12px);
                     width: 856px;
@@ -400,24 +409,21 @@ body {
                     background-color: $bg02;
                     @include padding0(11px, 10px, 14px, 12px);
                     margin-bottom: 10px;
+                    display: flex;
+                    align-items: center;
+
 
                     .pip {
                         display: block;
                         width: 2px;
-                        height: 80%;
                         float: left;
                         position: relative;
-                        top: 17%;
-                        background-color: #e0e0e0;
-                    }
-
-                    .link-pinpai {
                         font-size: 16px;
-                        display: block;
-                        @include padding0(0, 0, 23px, 23px);
+                        @include padding0(0, 0, 12px, 12px);
                         float: left;
+                        font-size: 12.2px;
                         text-align: center;
-                        text-decoration: none;
+
                     }
                 }
             }
@@ -691,7 +697,7 @@ body {
                 justify-content: space-between;
                 flex-wrap: wrap;
                 margin-top: 30px;
-                
+
                 .more-item {
                     @include padding0(0, 0, 4px, 0);
                     overflow: hidden;
@@ -699,13 +705,14 @@ body {
                     transform: scale(.4);
                     animation-delay: var(--delay);
                     opacity: 0;
+
                     .more-item-detail {
                         float: right;
                         height: 100%;
                         width: 202px;
                         padding-top: 6px;
                         box-sizing: border-box;
-
+                        padding-left: 8px;
                         .more-item-name {
 
                             img {
@@ -713,9 +720,9 @@ body {
                                 object-fit: contain;
                                 vertical-align: middle;
                             }
-
                             text-align: left;
-                            font-size: 16px;
+                            font-size: 12px;
+                            
                             line-height: 24px;
                             color:$fontColor01;
                         }
