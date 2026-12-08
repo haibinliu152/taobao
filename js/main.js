@@ -280,10 +280,15 @@ $(document).ready(function () {
             new SimSwiper("#tb-slider", {
                 pagination: {
                     el: ".pagehelper",
-                    click: true
+                    click: true,
+                    
+                },
+                lazy:{
+                    prop:"data"
                 },
                 autoplay: 3500,
                 loop: true,
+                gutter:0,
                 navigator: {
                     next: "#tb-slide-next",
                     prev: "#tb-slide-prev"
@@ -346,7 +351,7 @@ $(document).ready(function () {
             var vm = _vm();
             $.each(data.user.buy_list, function (a, b) {
                 var card = $('<div class="swiper-items">' +
-                    '<a href="#1" class="buy-info" target="_blank" rel="noopener noreferrer"><img class="img_buy" src="' + b.img + '" alt=""/><div class="buy-more">' +
+                    '<a href="#1" class="buy-info" target="_blank" rel="noopener noreferrer"><img class="img_buy" data="' + b.img + '" alt=""/><div class="buy-more">' +
                     '<span class="buy-status"> ' + b.status + '} </span>' +
                     '<span class="buy-status-logistics">' + b.logistics + ' </span>' +
                     '</div>' +
@@ -357,6 +362,9 @@ $(document).ready(function () {
             root.append(vm);
             new SimSwiper("#user-buy-info", {
                 loop: true,
+                lazy:{
+                    prop:"data"
+                },
                 autoplay: 4000,
                 direction: "vertical"
             })
