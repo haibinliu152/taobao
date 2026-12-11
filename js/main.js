@@ -19,9 +19,6 @@ $(document).ready(function () {
      * dev
      * 
      */
-
-
-    // 选择菜单组件
     $.fn.menu = function (option, data) {
         var _this = $(this).eq(0);
         var open = false;
@@ -281,17 +278,17 @@ $(document).ready(function () {
                 pagination: {
                     el: ".pagehelper",
                     click: true,
-                    
                 },
-                lazy:{
-                    prop:"data"
+                lazy: {
+                    prop: "data"
                 },
+
                 autoplay: 3500,
                 loop: true,
-                gutter:0,
                 navigator: {
                     next: "#tb-slide-next",
-                    prev: "#tb-slide-prev"
+                    prev: "#tb-slide-prev",
+                    key: true,
                 }
             });
             var root = $(".tb-pinpai");
@@ -361,10 +358,11 @@ $(document).ready(function () {
             });
             root.append(vm);
             new SimSwiper("#user-buy-info", {
-                loop: true,
-                lazy:{
-                    prop:"data"
+                loop: false,
+                lazy: {
+                    prop: "data"
                 },
+                gutter: 0,
                 autoplay: 4000,
                 direction: "vertical"
             })
