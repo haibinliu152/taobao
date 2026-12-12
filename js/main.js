@@ -279,10 +279,10 @@ $(document).ready(function () {
                     el: ".pagehelper",
                     click: true,
                 },
+                freeMode: true,
                 lazy: {
                     prop: "data"
                 },
-
                 autoplay: 3500,
                 loop: true,
                 navigator: {
@@ -362,6 +362,7 @@ $(document).ready(function () {
                 lazy: {
                     prop: "data"
                 },
+                damping: 98,
                 gutter: 0,
                 autoplay: 4000,
                 direction: "vertical"
@@ -378,8 +379,8 @@ $(document).ready(function () {
             });
             root.append(vm);
             new SimSwiper("#tb-role-list", {
-                loop: true,
-                autoplay: 3000
+                autoplay: 3000,
+                direction: "vertical"
             })
         }
         function load_list() {
@@ -401,7 +402,7 @@ $(document).ready(function () {
             }
             $(window).scrollView({
                 target: "#more-item-list",
-                count: 10,
+                count: 20,
                 accept: function (e, v) {
                     for (var i = 0; i < 6; i++) {
                         v.append(h(
